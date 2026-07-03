@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { Mail, Briefcase, GraduationCap, FolderGit2, ExternalLink, Phone, Sparkles, DownloadIcon } from "lucide-react"
-import { link } from "fs"
+import { useState, useEffect, useRef } from "react"
 
 export const Route = createFileRoute("/")({ component: Portfolio })
 
@@ -27,7 +27,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 // --- Data Object ---
 const portfolioData = {
   name: "Mark Evan P. Delos Reyes",
-  tagline: "Full Stack Developer",
+  tagline: "Web Developer",
   location: "Angono, Rizal",
   contact: {
     email: "markevancoc@gmail.com",
@@ -205,12 +205,70 @@ function SectionCard({ item }: { item: any }) {
 
 // --- Main View ---
 function Portfolio() {
+  const [showStickyHeader, setShowStickyHeader] = useState(false)
+  const heroRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Show sticky bar when the original hero section leaves the viewport
+        setShowStickyHeader(!entry.isIntersecting)
+      },
+      {
+        // rootMargin offsets when it triggers. -40px means it triggers slightly 
+        // before the hero fully leaves the top boundary.
+        rootMargin: "-40px 0px 0px 0px",
+        threshold: 0
+      }
+    )
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="flex justify-center min-h-svh p-6 md:p-12 bg-background text-foreground">
-      <div className="flex w-full max-w-3xl flex-col gap-12">
+    <div className="flex justify-center min-h-svh p-6 md:p-12 bg-background text-foreground relative">
+
+      {/* Sticky Condensed Header */}
+      <div
+        className={`fixed top-0 left-0 right-0 z-50 border-b bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out px-6 py-3 ${showStickyHeader
+          ? "translate-y-0 opacity-100 visibility-visible"
+          : "-translate-y-full opacity-0 visibility-hidden pointer-events-none"
+          }`}
+      >
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="font-bold text-base md:text-lg max-sm:text-sm truncate">{portfolioData.name}</h2>
+            <p className="text-xs text-muted-foreground truncate">{portfolioData.tagline}</p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button size="sm" variant="outline" asChild className="max-sm:p-2">
+              <a href={`mailto:${portfolioData.contact.email}`} aria-label="Email Me">
+                <Mail className="w-4 h-4" />
+              </a>
+            </Button>
+            <Button size="sm" variant="outline" asChild className="max-sm:p-2">
+              <a href={portfolioData.socials[1].url} aria-label="Email Me">
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+            </Button>
+            <Button size="sm" asChild className="gap-2">
+              <a href="medr-resume.pdf" download="medr-resume.pdf">
+                <DownloadIcon className="w-4 h-4" />
+                <span className="hidden sm:inline">Resume</span>
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex w-full max-w-6xl flex-col gap-12">
 
         {/* Header / Hero Section */}
-        <section className="flex flex-col gap-4">
+        <section ref={heroRef} className="flex flex-col gap-4">
           <div>
             <div className="size-24 bg-white rounded-full mb-12" />
           </div>
@@ -220,7 +278,6 @@ function Portfolio() {
               <p className="text-lg text-muted-foreground mt-2">{portfolioData.tagline} · {portfolioData.location}</p>
             </div>
             <Button asChild className="gap-2">
-
               <a href="medr-resume.pdf" download="medr-resume.pdf">
                 <DownloadIcon className="w-4 h-4" />
                 Resume
