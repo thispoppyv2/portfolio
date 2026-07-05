@@ -26,7 +26,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 // --- Data Object ---
 const portfolioData = {
-  name: "Mark Evan P. Delos Reyes",
+  name: "Mark Evan Delos Reyes",
   tagline: "Web Developer",
   location: "Angono, Rizal",
   contact: {
