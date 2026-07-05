@@ -77,10 +77,10 @@ const portfolioData = {
 
     {
       id: "pp0",
-      title: "LoreHub",
+      title: "Tarrots of the Internet",
       date: "School Project",
       link: "  https://tarroted-memes.vercel.app/",
-      description: "Pull your tarrot cards but its memes!, made for fun.",
+      description: "Pull your tarrot cards but its memes!, made for fun. Made with Klipy",
       technologies: ["HTML", "Tailwind", "JavaScript"]
     },
     {
