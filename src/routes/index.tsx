@@ -69,12 +69,22 @@ const portfolioData = {
       role: "Lead Developer",
       school: "University of Rizal System",
       description: "Led full-stack development using NextJS, managing the entire software development lifecycle (SDLC) from UI/UX design to database management. Applied SDLC principles to manage the project from conceptualization to deployment. The final project was approved, defended, and published in the university library's hardbound collection.",
-      technologies: ["Next.js", "UI/UX Design", "Database Management", "SDLC"]
+      technologies: ["Next.js", "Tailwind", "Shadcn", "Pocketbase", "Vercel"]
     }
   ],
   personalProjects: [
+
+
     {
-      id: "pp2",
+      id: "pp0",
+      title: "LoreHub",
+      date: "School Project",
+      link: "  https://tarroted-memes.vercel.app/",
+      description: "Pull your tarrot cards but its memes!, made for fun.",
+      technologies: ["HTML", "Tailwind", "JavaScript"]
+    },
+    {
+      id: "pp1",
       title: "LoreHub",
       date: "School Project",
       link: "https://thispoppyv2.github.io/finalgenshin/",
@@ -82,12 +92,12 @@ const portfolioData = {
       technologies: ["HTML", "CSS", "JavaScript"]
     },
     {
-      id: "pp1",
+      id: "pp2",
       title: "Genshin Impact Character Globe  ",
       date: "Personal Project",
       link: "https://genshinpaspas.vercel.app/",
       description: "A project that were made for showcasing in a small university event. Showcasing Genshin Impact Characters skills and talents.",
-      technologies: ["Next.js", "React", "TypeScript"]
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind"]
     },
 
   ],
