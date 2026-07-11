@@ -130,6 +130,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: portfolioData.seo.title },
       { name: "twitter:description", content: portfolioData.seo.description },
       { name: "twitter:image", content: portfolioData.seo.ogImage },
+      { name: "google-site-verification", content: "irEiwszl4pQp35xqfNR9ZvFDvjxURrvZTGVqdBWK48c" }
     ]
   }),
 })
