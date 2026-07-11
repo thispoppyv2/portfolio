@@ -3,27 +3,6 @@ import { Button } from "@/components/ui/button"
 import { Mail, Briefcase, GraduationCap, FolderGit2, ExternalLink, Phone, Sparkles, DownloadIcon } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 
-export const Route = createFileRoute("/")({ component: Portfolio })
-
-function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  )
-}
-
-function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  )
-}
-
 // --- Data Object ---
 const portfolioData = {
   name: "Mark Evan Delos Reyes",
@@ -37,6 +16,13 @@ const portfolioData = {
     { name: "GitHub", url: "https://github.com/thispoppyv2", icon: GithubIcon },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/mark-evan-delos-reyes/", icon: LinkedinIcon },
   ],
+  seo: {
+    title: "Mark Evan Delos Reyes | Full Stack Web Developer Portfolio",
+    description: "Portfolio of Mark Evan Delos Reyes, a Full Stack Web Developer specializing in TanStack Start, React, TypeScript, and modern web architectures. View featured capstone projects and engineering work.",
+    keywords: "Mark Evan Delos Reyes, Web Developer, Full Stack Developer, TanStack Start, Next.js, React Developer Philippines, Portfolio, University of Rizal System, HTML Developer, CSS Developer",
+    siteUrl: "https://markevandelosreyes-portfolio.vercel.app/", // Replace with your actual deployment URL
+    ogImage: "" // Replace with your preferred open-graph image link
+  },
   work: [
     {
       id: "w1",
@@ -73,13 +59,11 @@ const portfolioData = {
     }
   ],
   personalProjects: [
-
-
     {
       id: "pp0",
       title: "Tarrots of the Internet",
       date: "School Project",
-      link: "  https://tarroted-memes.vercel.app/",
+      link: "https://tarroted-memes.vercel.app/",
       description: "Pull your tarrot cards but its memes!, made for fun. Made with Klipy",
       technologies: ["HTML", "Tailwind", "JavaScript"]
     },
@@ -93,13 +77,12 @@ const portfolioData = {
     },
     {
       id: "pp2",
-      title: "Genshin Impact Character Globe  ",
+      title: "Genshin Impact Character Globe",
       date: "Personal Project",
       link: "https://genshinpaspas.vercel.app/",
       description: "A project that were made for showcasing in a small university event. Showcasing Genshin Impact Characters skills and talents.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind"]
     },
-
   ],
   education: [
     {
@@ -126,7 +109,50 @@ const portfolioData = {
   technologies: ["React", "Supabase", "Tanstack Start", "Next.js", "CSS", "Tailwind", "Microsoft Suite", "Google Workspace", "DaVinci Resolve", "VS Code"]
 }
 
-// --- Helper Components ---
+// --- TanStack Router SEO Integration ---
+export const Route = createFileRoute("/")({
+  component: Portfolio,
+  head: () => ({
+    meta: [
+      { title: portfolioData.seo.title },
+      { name: "description", content: portfolioData.seo.description },
+      { name: "keywords", content: portfolioData.seo.keywords },
+      { name: "author", content: portfolioData.name },
+      // Open Graph / Facebook / LinkedIn
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: portfolioData.seo.siteUrl },
+      { property: "og:title", content: portfolioData.seo.title },
+      { property: "og:description", content: portfolioData.seo.description },
+      { property: "og:image", content: portfolioData.seo.ogImage },
+      // Twitter Card
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:url", content: portfolioData.seo.siteUrl },
+      { name: "twitter:title", content: portfolioData.seo.title },
+      { name: "twitter:description", content: portfolioData.seo.description },
+      { name: "twitter:image", content: portfolioData.seo.ogImage },
+    ]
+  }),
+})
+
+function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  )
+}
+
+function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  )
+}
+
 function Badge({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center rounded-md bg-secondary/50 px-2 py-1 text-xs font-medium text-secondary-foreground ring-1 ring-inset ring-border/50">
@@ -137,7 +163,6 @@ function Badge({ children }: { children: React.ReactNode }) {
 
 function LinkPreview({ url }: { url: string }) {
   const domain = new URL(url).hostname
-  const faviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=32`
 
   return (
     <span className="relative group inline-flex items-center">
@@ -158,7 +183,6 @@ function LinkPreview({ url }: { url: string }) {
 function SectionCard({ item }: { item: any }) {
   return (
     <div className="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border bg-card text-card-foreground shadow-sm transition-all hover:shadow-md">
-      {/* Thumbnail */}
       {item.thumbnail && (
         <div className="shrink-0 w-full sm:w-32">
           <img
@@ -169,9 +193,7 @@ function SectionCard({ item }: { item: any }) {
         </div>
       )}
 
-      {/* Content */}
       <div className="flex flex-col flex-grow min-w-0">
-        {/* Title row */}
         <div className="flex flex-col xs:flex-row xs:justify-between xs:items-start gap-0.5 mb-1">
           <h3 className="font-semibold text-base sm:text-lg leading-snug flex flex-wrap items-center gap-2 min-w-0">
             <span className="break-words">{item.title || item.degree}</span>
@@ -182,7 +204,6 @@ function SectionCard({ item }: { item: any }) {
           </span>
         </div>
 
-        {/* School / Company + optional GWA badge */}
         {(item.company || item.school || item.role) && (
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <h4 className="text-sm font-medium text-primary">
@@ -200,7 +221,6 @@ function SectionCard({ item }: { item: any }) {
           {item.description}
         </p>
 
-        {/* Technologies */}
         {item.technologies && (
           <div className="flex flex-wrap gap-2 mt-auto">
             {item.technologies.map((tech: string) => (
@@ -213,7 +233,6 @@ function SectionCard({ item }: { item: any }) {
   )
 }
 
-// --- Main View ---
 function Portfolio() {
   const [showStickyHeader, setShowStickyHeader] = useState(false)
   const heroRef = useRef<HTMLDivElement>(null)
@@ -221,12 +240,9 @@ function Portfolio() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Show sticky bar when the original hero section leaves the viewport
         setShowStickyHeader(!entry.isIntersecting)
       },
       {
-        // rootMargin offsets when it triggers. -40px means it triggers slightly 
-        // before the hero fully leaves the top boundary.
         rootMargin: "-40px 0px 0px 0px",
         threshold: 0
       }
@@ -241,8 +257,6 @@ function Portfolio() {
 
   return (
     <div className="flex justify-center min-h-svh p-6 md:p-12 bg-background text-foreground relative">
-
-      {/* Sticky Condensed Header */}
       <div
         className={`fixed top-0 left-0 right-0 z-50 border-b bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out px-6 py-3 ${showStickyHeader
           ? "translate-y-0 opacity-100 visibility-visible"
@@ -251,7 +265,7 @@ function Portfolio() {
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="font-bold text-base md:text-lg max-sm:text-sm truncate">{portfolioData.name}</h2>
+            <h1 className="font-bold text-base md:text-lg max-sm:text-sm truncate">{portfolioData.name}</h1>
             <p className="text-xs text-muted-foreground truncate">{portfolioData.tagline}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -261,7 +275,7 @@ function Portfolio() {
               </a>
             </Button>
             <Button size="sm" variant="outline" asChild className="max-sm:p-2">
-              <a href={portfolioData.socials[1].url} aria-label="Email Me">
+              <a href={portfolioData.socials[1].url} aria-label="LinkedIn Profile">
                 <LinkedinIcon className="w-4 h-4" />
               </a>
             </Button>
@@ -276,8 +290,6 @@ function Portfolio() {
       </div>
 
       <div className="flex w-full max-w-6xl flex-col gap-12">
-
-        {/* Header / Hero Section */}
         <section ref={heroRef} className="flex flex-col gap-4">
           <div>
             <div className="size-24 bg-white rounded-full mb-12" />
@@ -318,9 +330,8 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Work Experience */}
         <section className="flex flex-col gap-6">
-          <div className="flex items-center pb-2 relative">
+          <div className="flex items-center pb-2">
             <h2 className="text-4xl font-semibold tracking-tight">Experience</h2>
           </div>
           <div className="flex flex-col gap-4">
@@ -330,7 +341,6 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Academic Projects */}
         <section className="flex flex-col gap-6">
           <div className="flex items-center gap-2 pb-2">
             <h2 className="text-4xl font-semibold tracking-tight">Featured Projects</h2>
@@ -342,7 +352,6 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Personal & Side Projects */}
         <section className="flex flex-col gap-6">
           <div className="flex flex-col gap-1 pb-2">
             <h2 className="text-4xl font-semibold tracking-tight flex items-center gap-2">
@@ -359,7 +368,6 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Education */}
         <section className="flex flex-col gap-6">
           <div className="flex items-center gap-2 pb-2">
             <h2 className="text-4xl font-semibold tracking-tight">Education</h2>
@@ -371,7 +379,6 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} {portfolioData.name}. Built with TanStack Start, shadcn/ui & Tailwind.</p>
         </footer>
