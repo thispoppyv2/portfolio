@@ -25,6 +25,17 @@ const portfolioData = {
   },
   work: [
     {
+      id: "w0",
+      title: "Front End Developer",
+      company: "WPP Production",
+      date: "July 2026 - October 2026",
+      type: "Contract",
+      link: "https://wppproduction.com/",
+      description: "Worked with multiple developers, project managers and quality assurance testers to build web pages for our clients. Minimal AI was used during the development due to the nature of the project. The project was completed and delivered to the client on time.",
+      thumbnail: "image.png",
+      technologies: ["HTML" , "CSS"]
+    },
+    {
       id: "w1",
       title: "Full Stack Developer",
       company: "Heavy Duty System (Heavy Duty Industrial Enterprises Inc.)",
@@ -183,7 +194,7 @@ function LinkPreview({ url }: { url: string }) {
 
 function SectionCard({ item }: { item: any }) {
   return (
-    <div className="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border bg-card text-card-foreground shadow-sm transition-all hover:shadow-md">
+    <div className="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border bg-card text-card-foreground shadow-sm transition-all hover:shadow-md text-pretty">
       {item.thumbnail && (
         <div className="shrink-0 w-full sm:w-32">
           <img
@@ -196,8 +207,8 @@ function SectionCard({ item }: { item: any }) {
 
       <div className="flex flex-col flex-grow min-w-0">
         <div className="flex flex-col xs:flex-row xs:justify-between xs:items-start gap-0.5 mb-1">
-          <h3 className="font-semibold text-base sm:text-lg leading-snug flex flex-wrap items-center gap-2 min-w-0">
-            <span className="break-words">{item.title || item.degree}</span>
+          <h3 className="font-semibold text-base sm:text-lg leading-snug flex flex-wrap items-center gap-2 min-w-0 text-balance">
+            <span className="break-words text-balance">{item.title || item.degree}</span>
             {item.link && <LinkPreview url={item.link} />}
           </h3>
           <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap shrink-0">
@@ -207,7 +218,7 @@ function SectionCard({ item }: { item: any }) {
 
         {(item.company || item.school || item.role) && (
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <h4 className="text-sm font-medium text-primary">
+            <h4 className="text-sm font-medium text-primary text-balance">
               {item.company || item.school || item.role}
             </h4>
             {item.gwa && (
@@ -218,7 +229,7 @@ function SectionCard({ item }: { item: any }) {
           </div>
         )}
 
-        <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+        <p className="text-sm text-muted-foreground mb-4 leading-relaxed text-pretty">
           {item.description}
         </p>
 
@@ -257,7 +268,7 @@ function Portfolio() {
   }, [])
 
   return (
-    <div className="flex justify-center min-h-svh p-6 md:p-12 bg-background text-foreground relative">
+    <div className="flex justify-center min-h-svh p-6 md:p-12 bg-background text-foreground relative text-pretty">
       <div
         className={`fixed top-0 left-0 right-0 z-50 border-b bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out px-6 py-3 ${showStickyHeader
           ? "translate-y-0 opacity-100 visibility-visible"
@@ -297,7 +308,7 @@ function Portfolio() {
           </div>
           <div className="flex flex-row justify-between max-md:flex-col gap-3">
             <div>
-              <h1 className="text-5xl font-bold tracking-tight">{portfolioData.name}</h1>
+              <h1 className="text-5xl font-bold tracking-tight text-balance">{portfolioData.name}</h1>
               <p className="text-lg text-muted-foreground mt-2">{portfolioData.tagline} · {portfolioData.location}</p>
             </div>
             <Button asChild className="gap-2">
@@ -333,7 +344,7 @@ function Portfolio() {
 
         <section className="flex flex-col gap-6">
           <div className="flex items-center pb-2">
-            <h2 className="text-4xl font-semibold tracking-tight">Experience</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-balance">Experience</h2>
           </div>
           <div className="flex flex-col gap-4">
             {portfolioData.work.map((job) => (
@@ -344,7 +355,7 @@ function Portfolio() {
 
         <section className="flex flex-col gap-6">
           <div className="flex items-center gap-2 pb-2">
-            <h2 className="text-4xl font-semibold tracking-tight">Featured Projects</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-balance">Featured Projects</h2>
           </div>
           <div className="flex flex-col gap-4">
             {portfolioData.academicProjects.map((project) => (
@@ -355,7 +366,7 @@ function Portfolio() {
 
         <section className="flex flex-col gap-6">
           <div className="flex flex-col gap-1 pb-2">
-            <h2 className="text-4xl font-semibold tracking-tight flex items-center gap-2">
+            <h2 className="text-4xl font-semibold tracking-tight flex items-center gap-2 text-balance">
               Side Quests
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -371,7 +382,7 @@ function Portfolio() {
 
         <section className="flex flex-col gap-6">
           <div className="flex items-center gap-2 pb-2">
-            <h2 className="text-4xl font-semibold tracking-tight">Education</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-balance">Education</h2>
           </div>
           <div className="flex flex-col gap-4">
             {portfolioData.education.map((edu) => (
