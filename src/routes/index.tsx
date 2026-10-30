@@ -10,7 +10,7 @@ const portfolioData = {
   location: "Angono, Rizal",
   contact: {
     email: "markevancoc@gmail.com",
-    phone: "+639939232962"
+    phone: "+639851783114"
   },
   socials: [
     { name: "GitHub", url: "https://github.com/thispoppyv2", icon: GithubIcon },
