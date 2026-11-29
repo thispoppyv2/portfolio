@@ -1014,19 +1014,7 @@ function TopographyBackgroundContent({
         })
       }}
     >
-      {(motionAccess === "prompt" || motionAccess === "denied") &&
-        interactive &&
-        !reduce && (
-          <button
-            type="button"
-            className="pointer-events-auto absolute right-4 bottom-4 z-10 rounded-full border border-white/15 bg-background/85 px-3 py-2 text-xs text-foreground shadow-sm backdrop-blur transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            onClick={requestMotionAccess}
-          >
-            {motionAccess === "prompt"
-              ? "Enable motion"
-              : "Motion unavailable — retry"}
-          </button>
-        )}
+     
       <canvas
         ref={canvasRef}
         aria-hidden="true"
